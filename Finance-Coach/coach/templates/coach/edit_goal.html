@@ -1,0 +1,83 @@
+{% extends "coach/base.html" %}
+{% block content %}
+<div class="edit-transaction-container">
+  <h2 class="title">🎯 Edit Goal: {{ goal.name }}</h2>
+
+  <form method="post" class="transaction-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save">💾 Update Goal</button>
+      <a href="{% url 'dashboard' %}" class="btn btn-cancel">🔙 Cancel</a>
+    </div>
+  </form>
+</div>
+
+<style>
+  body {
+  background : linear-gradient(135deg, #571892 0%, #aa2366 50%, #000000 100%);
+  background-attachment: fixed;
+  background-size: cover;
+}
+.edit-transaction-container {
+  max-width: 800px;
+  margin: 80px auto;
+  padding: 25px;
+  background: rgba(220, 201, 240, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+  color: #000000;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+.transaction-form p {
+  margin-bottom: 15px;
+}
+.transaction-form input,
+.transaction-form select,
+.transaction-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+.btn {
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-save {
+  background:  #571892;
+  color: #ffffff;
+   border: 1px solid #45126e;
+}
+.btn-cancel {
+  background: #aa232a;
+  color: #ffffff;
+  border: 1px solid #8e1d58;
+}
+.btn-save:hover {
+  background: #6a1fa3; /* Slightly brighter violet for hover effect */
+  border-color: #4d1378;
+}
+.btn-cancel:hover {
+  background: #b7294d; /* Slightly brighter pink for hover effect */
+  border-color: #630934;
+}
+</style>
+{% endblock %}
